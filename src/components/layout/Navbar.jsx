@@ -13,27 +13,42 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-
-      const sections = navLinks.map(link => link.href.substring(1)).filter(Boolean);
-      let current = "";
-      
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 200 && rect.bottom >= 200) {
-            current = id;
-            break;
-          }
-        }
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setScrolled(window.scrollY > 50);
+          ticking = false;
+        });
+        ticking = true;
       }
-      setActiveSection(current);
     };
     window.addEventListener("scroll", handleScroll);
+
+    const observer = new IntersectionObserver((entries) => {
+      let visibleSection = null;
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          visibleSection = entry.target.id;
+        }
+      });
+      if (visibleSection) {
+        setActiveSection(visibleSection);
+      }
+    }, { rootMargin: "-30% 0px -50% 0px", threshold: 0.1 });
+
+    const sections = navLinks.map(link => link.href.substring(1)).filter(Boolean);
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
     handleScroll(); // Check on mount
-    return () => window.removeEventListener("scroll", handleScroll);
+    
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      observer.disconnect();
+    };
   }, []);
 
   return (

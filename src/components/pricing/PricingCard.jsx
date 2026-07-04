@@ -12,7 +12,7 @@ export default function PricingCard({ tier, isAnnual, index }) {
     <motion.div
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
+      viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.8, delay: index * 0.1 }}
       className={`relative h-full flex flex-col transition-transform duration-300 ${tier.highlighted ? "z-10 md:scale-105" : "z-0"}`}
     >

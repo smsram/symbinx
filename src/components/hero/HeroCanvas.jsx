@@ -90,20 +90,24 @@ function Scene() {
     </>
   );
 }
+import { Suspense } from "react";
+
 export default function HeroCanvas() {
   return (
     <motion.div 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 2, delay: 0.2 }}
-      className="absolute inset-0 z-0"
+      className="absolute inset-0 w-full h-full z-0"
     >
       <Canvas
         camera={{ position: [0, 0, 8], fov: 45 }}
         gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
         dpr={[1, 1.5]}
       >
-        <Scene />
+        <Suspense fallback={null}>
+          <Scene />
+        </Suspense>
       </Canvas>
     </motion.div>
   );
