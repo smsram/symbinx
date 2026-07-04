@@ -91,7 +91,23 @@ export default function SandboxSection() {
             gl={{ antialias: false, powerPreference: "high-performance" }}
             dpr={[1, 1.5]}
           >
-            <Environment preset="city" />
+            <Suspense fallback={null}>
+              <ambientLight intensity={0.5} />
+              <directionalLight position={[10, 10, 10]} intensity={1.5} />
+              <pointLight position={[-10, -10, -10]} intensity={0.5} color="#5BD4A4" />
+              
+              <DeviceMockup />
+              
+              <OrbitControls 
+                enableZoom={false} 
+                enablePan={false} 
+                autoRotate 
+                autoRotateSpeed={0.5}
+                maxPolarAngle={Math.PI / 2 + 0.2}
+                minPolarAngle={Math.PI / 4}
+              />
+              <Environment preset="city" />
+            </Suspense>
           </Canvas>
         </div>
       </div>

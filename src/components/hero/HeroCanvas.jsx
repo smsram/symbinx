@@ -1,8 +1,8 @@
 "use client";
 
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Float, MeshDistortMaterial, Environment, Stars } from "@react-three/drei";
-import { useRef } from "react";
+import { useRef, Suspense } from "react";
 import { motion } from "framer-motion";
 
 if (typeof window !== "undefined") {
@@ -42,18 +42,22 @@ function FloatingShape({ position, scale, speed, distort, radius, color }) {
 }
 
 function Scene() {
+  const { viewport } = useThree();
+  const isMobile = viewport.width < 5;
+  const s = isMobile ? 0.6 : 1; // Scale factor for small devices
+
   return (
     <>
       <ambientLight intensity={0.2} />
       <directionalLight position={[10, 10, 5]} intensity={1} />
       <pointLight position={[-10, -10, -5]} intensity={0.5} color="#5BD4A4" />
       
-      <Stars radius={100} depth={50} count={3000} factor={4} saturation={0} fade speed={1} />
+      <Stars radius={100} depth={50} count={isMobile ? 1500 : 3000} factor={4} saturation={0} fade speed={1} />
 
       {/* Center prominent shape */}
       <FloatingShape 
         position={[0, 0, 0]} 
-        scale={1.5} 
+        scale={1.5 * s} 
         speed={1} 
         distort={0.4} 
         radius={1.2} 
@@ -62,24 +66,24 @@ function Scene() {
       
       {/* Accent shapes */}
       <FloatingShape 
-        position={[-4, 2, -2]} 
-        scale={0.8} 
+        position={[-4 * s, 2 * s, -2]} 
+        scale={0.8 * s} 
         speed={1.5} 
         distort={0.6} 
         radius={1} 
         color="#5BD4A4" 
       />
       <FloatingShape 
-        position={[4, -2, -3]} 
-        scale={1.2} 
+        position={[4 * s, -2 * s, -3]} 
+        scale={1.2 * s} 
         speed={1.2} 
         distort={0.5} 
         radius={0.8} 
         color="#0F1117" 
       />
       <FloatingShape 
-        position={[3, 3, -4]} 
-        scale={0.6} 
+        position={[3 * s, 3 * s, -4]} 
+        scale={0.6 * s} 
         speed={2} 
         distort={0.7} 
         radius={0.7} 
