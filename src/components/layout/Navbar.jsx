@@ -14,41 +14,36 @@ export default function Navbar() {
 
   useEffect(() => {
     let ticking = false;
+    const sections = navLinks.map(link => link.href.substring(1)).filter(Boolean);
+
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
           setScrolled(window.scrollY > 50);
+          
+          let current = "";
+          if (window.scrollY >= 100) {
+            for (const id of sections) {
+              const el = document.getElementById(id);
+              if (el) {
+                const rect = el.getBoundingClientRect();
+                // If the top of the section is above the middle of the screen, it becomes active
+                if (rect.top <= window.innerHeight * 0.4) {
+                  current = id;
+                }
+              }
+            }
+          }
+          setActiveSection(current);
           ticking = false;
         });
         ticking = true;
       }
     };
-    window.addEventListener("scroll", handleScroll);
-
-    const observer = new IntersectionObserver((entries) => {
-      let visibleSection = null;
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          visibleSection = entry.target.id;
-        }
-      });
-      if (visibleSection) {
-        setActiveSection(visibleSection);
-      }
-    }, { rootMargin: "-30% 0px -50% 0px", threshold: 0.1 });
-
-    const sections = navLinks.map(link => link.href.substring(1)).filter(Boolean);
-    sections.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll(); // Check on mount
     
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      observer.disconnect();
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (

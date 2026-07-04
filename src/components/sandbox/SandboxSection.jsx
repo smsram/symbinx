@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, RoundedBox, Environment, Float, Text3D, Center } from "@react-three/drei";
 import SectionHeading from "@/components/ui/SectionHeading";
