@@ -1,6 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Symbinx Digital Agency
 
-## Getting Started
+A high-end, premium web application for Symbinx, featuring a "Spatial Liquid Glass" design aesthetic. 
+
+## Design Philosophy & Aesthetics
+- **Spatial Liquid Glass**: Combines deep "void black" backgrounds with striking neon mint and jade accents. 
+- **WebGL Hero**: Implements immersive, interactive 3D elements powered by React Three Fiber and GSAP for kinetic scrolling.
+- **Premium UI**: Uses custom typography (Montserrat, Space Grotesk, Inter), magnetic hover elements, and smooth dynamic layouts.
+
+## Tech Stack
+- **Framework**: Next.js 15 (App Router)
+- **Styling**: Tailwind CSS v4
+- **Animations**: Framer Motion & GSAP
+- **3D / Spatial**: Three.js, React Three Fiber (`@react-three/fiber`), Drei (`@react-three/drei`)
+
+## Current Status
+Currently implemented features:
+- **Start Page**: The main landing page is fully implemented with the following sections:
+  - Hero Section (WebGL spatial bubbles)
+  - Services / Ecosystem (Bento grid layout)
+  - Selected Work (GSAP horizontal scrolling showcase)
+  - Interactive 3D Sandbox
+  - Investment / Pricing (Toggleable glass cards)
+  - Global Navbar (Scroll tracking, mobile responsive) and Footer
+
+## Development
 
 First, run the development server:
 
@@ -15,22 +38,3 @@ bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
